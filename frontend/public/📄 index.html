@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Terminal Booking System</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input { margin: 5px 0; width: 200px; }
+    button { margin: 5px 0; }
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    th, td { border: 1px solid #000; padding: 5px; text-align: left; }
+  </style>
+</head>
+<body>
+
+<h2>Terminal Booking</h2>
+
+<input id="passenger" placeholder="Passenger Name"><br>
+<input id="passport" placeholder="Passport"><br>
+<input id="driver" placeholder="Driver"><br>
+<input id="destination" placeholder="Destination"><br>
+<input id="fare" placeholder="Fare"><br>
+<button onclick="saveTrip()">Save Trip</button>
+<button onclick="loadTrips()">Show Trips</button>
+
+<h3>All Trips</h3>
+<table id="tripsTable">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Passenger</th>
+      <th>Passport</th>
+      <th>Driver</th>
+      <th>Destination</th>
+      <th>Type</th>
+      <th>Fare</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<!-- Original JS files included -->
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/offline.js"></script>
+<script src="js/printer.js"></script>
+<script src="js/screener.js"></script>
+
+</body>
+</html>

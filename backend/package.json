@@ -1,0 +1,25 @@
+{
+  "name": "terminal-system-backend",
+  "version": "1.0.0",
+  "description": "Backend for terminal management system",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "terminal",
+    "taxi",
+    "bus"
+  ],
+  "author": "Your Name",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^1.20.4",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.1",
+    "sqlite3": "^5.1.7"
+  },
+  "type": "commonjs"
+}

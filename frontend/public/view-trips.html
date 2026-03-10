@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Trips</title>
+</head>
+<body>
+
+<h2>All Trips</h2>
+
+<table border="1" id="tripsTable">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Passenger</th>
+            <th>Passport</th>
+            <th>Driver</th>
+            <th>Destination</th>
+            <th>Type</th>
+            <th>Fare</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Trips will be loaded here -->
+    </tbody>
+</table>
+
+<script>
+function loadTrips() {
+    fetch("http://localhost:3000/trips")
+    .then(res => res.json())
+    .then(data => {
+        const tbody = document.getElementById("tripsTable").querySelector("tbody");
+        tbody.innerHTML = "";
+        data.forEach(trip => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${trip.id}</td>
+                <td>${trip.passenger}</td>
+                <td>${trip.passport}</td>
+                <td>${trip.driver}</td>
+                <td>${trip.destination}</td>
+                <td>${trip.type}</td>
+                <td>${trip.fare}</td>
+                <td>${new Date(trip.date).toLocaleString()}</td>
+            `;
+            tbody.appendChild(row);
+        });
+    })
+    .catch(err => alert(err));
+}
+
+// Load trips on page load
+window.onload = loadTrips;
+</script>
+
+</body>
+</html>
